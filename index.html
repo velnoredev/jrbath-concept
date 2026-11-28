@@ -4,403 +4,483 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>JR Bath — Concept Redesign</title>
-<meta name="description" content="A concept one-page redesign for JR Bath, North Canton, Ohio, with an instant quote and consultation booking flow. Not the official site.">
+<meta name="description" content="A concept one-page redesign for JR Bath, North Canton, Ohio, with an instant price range and consultation booking. Not the official site.">
 <!-- Concept demo: keep it out of search so it never competes with the real site. -->
 <meta name="robots" content="noindex, nofollow">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/hero-shower.jpg" fetchpriority="high">
 <style>
   :root {
-    --bg: #F7F5F1;
-    --surface: #FFFFFF;
-    --ink: #14202B;
-    --muted: #5B6873;
-    --line: #E4E0D8;
-    --brand: #0F5A6B;
-    --brand-ink: #0B4553;
-    --brand-soft: #E3EFF1;
-    --accent: #C98B3F;
-    --ok: #2E7D5B;
-    --radius: 14px;
-    --shadow: 0 1px 2px rgba(20,32,43,.06), 0 12px 32px rgba(20,32,43,.08);
+    --paper: #F3F0E9;
+    --paper-2: #EAE5DA;
+    --ink: #171614;
+    --ink-2: #24221F;
+    --mid: #6A665E;
+    --rule: #D6CFC1;
+    --cobalt: #2A47B8;
+    --cobalt-ink: #1E3590;
+    --on-ink: #EDEAE2;
+    --on-ink-mid: #A39E93;
+    --on-ink-rule: #3A3732;
   }
   * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; animation: none !important; } }
-  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 Inter, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
-  h1, h2, h3 { font-family: Fraunces, Georgia, serif; font-weight: 600; line-height: 1.15; margin: 0 0 .5em; letter-spacing: -.01em; }
-  h1 { font-size: clamp(2.1rem, 5vw, 3.4rem); }
-  h2 { font-size: clamp(1.6rem, 3.5vw, 2.3rem); }
-  h3 { font-size: 1.15rem; font-family: Inter, sans-serif; font-weight: 600; letter-spacing: 0; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before { transition: none !important; } }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 400 17px/1.55 Archivo, system-ui, sans-serif; font-stretch: 100%; -webkit-font-smoothing: antialiased; }
+  img { display: block; max-width: 100%; height: auto; }
+  a { color: inherit; }
   p { margin: 0 0 1em; }
-  a { color: var(--brand); }
-  .wrap { width: min(1160px, 100% - 32px); margin-inline: auto; }
-  .eyebrow { font-size: .78rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--brand); margin-bottom: .75rem; }
-  .muted { color: var(--muted); }
+  h1, h2, h3 { margin: 0; font-weight: 700; font-stretch: 112%; letter-spacing: -.025em; line-height: 1.02; }
+  .wrap { width: min(1240px, 100% - 40px); margin-inline: auto; }
+  @media (max-width: 600px) { .wrap { width: calc(100% - 32px); } }
+  .label { font-size: .78rem; font-weight: 600; font-stretch: 100%; letter-spacing: .02em; color: var(--mid); }
+  .rule-top { border-top: 1px solid var(--ink); padding-top: 14px; }
 
-  /* Demo banner */
-  .demo-bar { background: var(--ink); color: #DDE3E8; font-size: .82rem; text-align: center; padding: 8px 16px; }
-  .demo-bar strong { color: #fff; }
+  /* Buttons: square, solid, no pills. */
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 0 24px; border: 1.5px solid var(--ink); background: var(--ink); color: var(--paper); font: 600 1rem Archivo, sans-serif; font-stretch: 105%; text-decoration: none; cursor: pointer; transition: background .15s, color .15s, border-color .15s; }
+  .btn:hover { background: var(--cobalt); border-color: var(--cobalt); }
+  .btn.line { background: transparent; color: var(--ink); }
+  .btn.line:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  .btn.cobalt { background: var(--cobalt); border-color: var(--cobalt); color: #fff; }
+  .btn.cobalt:hover { background: var(--cobalt-ink); border-color: var(--cobalt-ink); }
+  .btn:disabled { opacity: .35; cursor: not-allowed; }
+  .btn .arr { transition: transform .15s; }
+  .btn:not(:disabled):hover .arr { transform: translateX(3px); }
+
+  .demo-bar { background: var(--paper-2); color: var(--mid); font-size: .8rem; text-align: center; padding: 7px 16px; border-bottom: 1px solid var(--rule); }
+  .demo-bar b { color: var(--ink); font-weight: 600; }
 
   /* Header */
-  header.top { position: sticky; top: 0; z-index: 20; background: rgba(247,245,241,.92); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
-  .top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 68px; }
-  .logo { display: flex; align-items: baseline; gap: 8px; text-decoration: none; color: var(--ink); }
-  .logo b { font-family: Fraunces, serif; font-size: 1.5rem; }
-  .logo span { font-size: .78rem; color: var(--muted); }
-  nav.links { display: flex; gap: 24px; }
-  nav.links a { color: var(--ink); text-decoration: none; font-size: .94rem; font-weight: 500; }
-  nav.links a:hover { color: var(--brand); }
-  .top-actions { display: flex; align-items: center; gap: 12px; }
-  .phone { font-weight: 600; text-decoration: none; color: var(--ink); white-space: nowrap; }
-  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 0; border-radius: 999px; padding: 12px 22px; font: 600 .95rem Inter, sans-serif; cursor: pointer; text-decoration: none; transition: background .15s, transform .15s; }
-  .btn-primary { background: var(--brand); color: #fff; }
-  .btn-primary:hover { background: var(--brand-ink); }
-  .btn-ghost { background: transparent; color: var(--ink); border: 1px solid var(--line); }
-  .btn-ghost:hover { border-color: var(--ink); }
-  .btn:disabled { opacity: .45; cursor: not-allowed; }
-  .logo b { white-space: nowrap; }
-  /* On phones the bottom bar carries Call + Quote, so the header stays light. */
-  @media (max-width: 900px) { nav.links, .top .phone, .top .btn { display: none; } .top .wrap { height: 58px; } }
-  .hero-meta { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; column-gap: 32px; }
-  @media (max-width: 520px) { .hero-meta { grid-template-columns: 1fr 1fr; row-gap: 16px; } }
+  .top { position: sticky; top: 0; z-index: 20; background: var(--paper); border-bottom: 1px solid var(--rule); }
+  .top .wrap { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 32px; height: 76px; }
+  .brand { text-decoration: none; display: flex; align-items: center; gap: 14px; }
+  .brand .mark { font-weight: 800; font-stretch: 125%; font-size: 1.45rem; letter-spacing: -.02em; }
+  .brand .sub { font-size: .74rem; line-height: 1.25; color: var(--mid); border-left: 1px solid var(--rule); padding-left: 14px; }
+  .top nav { display: flex; gap: 28px; justify-content: center; }
+  .top nav a { text-decoration: none; font-size: .95rem; font-weight: 500; }
+  .top nav a:hover { color: var(--cobalt); }
+  .top .call { display: flex; align-items: center; gap: 20px; }
+  .top .call a.tel { text-decoration: none; text-align: right; line-height: 1.2; }
+  .top .call a.tel b { display: block; font-size: 1.1rem; font-stretch: 105%; }
+  .top .call a.tel span { font-size: .74rem; color: var(--mid); }
+  @media (max-width: 1000px) { .top nav { display: none; } .top .wrap { grid-template-columns: 1fr auto; } }
+  @media (max-width: 700px) { .top .wrap { height: 62px; } .brand .sub, .top .call .btn { display: none; } .top .call a.tel span { display: none; } }
 
   /* Hero */
-  .hero { padding: 56px 0 64px; }
-  .hero .wrap { display: grid; grid-template-columns: 1.05fr 1fr; gap: 48px; align-items: start; }
-  .hero p.lead { font-size: 1.15rem; color: var(--muted); max-width: 34em; }
-  .checks { list-style: none; padding: 0; margin: 24px 0 28px; display: grid; gap: 10px; }
-  .checks li { display: flex; gap: 10px; align-items: flex-start; }
-  .checks svg { flex: none; margin-top: 4px; color: var(--ok); }
-  .hero-meta { display: flex; flex-wrap: wrap; gap: 28px; padding-top: 24px; border-top: 1px solid var(--line); }
-  .hero-meta div b { display: block; font-family: Fraunces, serif; font-size: 1.6rem; }
-  .hero-meta div span { font-size: .85rem; color: var(--muted); }
-  @media (max-width: 900px) { .hero { padding: 32px 0 48px; } .hero .wrap { grid-template-columns: 1fr; gap: 32px; } }
+  .hero { padding: 64px 0 0; }
+  .hero h1 { font-size: clamp(2.7rem, 7.4vw, 6.4rem); max-width: 11.5ch; }
+  .hero h1 em { font-style: normal; color: var(--cobalt); }
+  .hero-intro { display: grid; grid-template-columns: 1fr auto; gap: 48px; align-items: end; margin-bottom: 48px; }
+  .hero-intro .side { max-width: 360px; padding-bottom: 10px; }
+  .hero-intro .side p { color: var(--mid); font-size: 1.05rem; }
+  .hero-intro .side a { font-weight: 600; text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
+  @media (max-width: 900px) { .hero { padding-top: 36px; } .hero-intro { grid-template-columns: 1fr; gap: 20px; margin-bottom: 32px; } .hero-intro .side { padding: 0; } }
+  .hero-grid { display: grid; grid-template-columns: 7fr 5fr; align-items: stretch; }
+  .hero-photo { position: relative; min-height: 560px; background: var(--paper-2); }
+  .hero-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .credit { position: absolute; left: 12px; bottom: 10px; font-size: .68rem; color: rgba(255,255,255,.85); text-shadow: 0 1px 2px rgba(0,0,0,.5); }
+  @media (max-width: 900px) { .hero-grid { grid-template-columns: 1fr; } .hero-photo { min-height: 0; aspect-ratio: 4 / 3; } }
 
-  /* Quote card */
-  .quote { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; box-shadow: var(--shadow); padding: 28px; scroll-margin-top: 90px; }
-  .quote-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
-  .quote-head h2 { font-size: 1.45rem; margin: 0; }
-  .steps { font-size: .8rem; color: var(--muted); font-weight: 600; }
-  .progress { height: 4px; background: var(--brand-soft); border-radius: 4px; margin: 14px 0 22px; overflow: hidden; }
-  .progress i { display: block; height: 100%; width: 25%; background: var(--brand); border-radius: 4px; transition: width .3s; }
-  .step { display: none; }
-  .step.on { display: block; }
-  .q-label { font-weight: 600; margin: 0 0 10px; font-size: .95rem; }
-  .q-label + .q-label, .group + .q-label { margin-top: 18px; }
-  .opts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-  .opts.three { grid-template-columns: repeat(3, 1fr); }
-  @media (max-width: 480px) { .opts, .opts.three { grid-template-columns: 1fr; } }
-  .opt { position: relative; }
-  .opt input { position: absolute; opacity: 0; inset: 0; }
-  .opt span { display: block; height: 100%; padding: 12px 14px; border: 1.5px solid var(--line); border-radius: 12px; font-size: .92rem; cursor: pointer; transition: border-color .15s, background .15s; }
-  .opt span small { display: block; color: var(--muted); font-size: .8rem; margin-top: 2px; }
-  .opt input:checked + span { border-color: var(--brand); background: var(--brand-soft); }
-  .opt input:focus-visible + span { outline: 2px solid var(--brand); outline-offset: 2px; }
-  .nav-row { display: flex; justify-content: space-between; gap: 12px; margin-top: 22px; }
-  .nav-row .btn-primary { flex: 1; }
-  .field { display: grid; gap: 6px; margin-bottom: 12px; }
-  .field label { font-size: .85rem; font-weight: 600; }
-  .field input { font: inherit; padding: 12px 14px; border: 1.5px solid var(--line); border-radius: 10px; background: #fff; }
-  .field input:focus { outline: none; border-color: var(--brand); }
-  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-  @media (max-width: 480px) { .grid2 { grid-template-columns: 1fr; } }
-  .consent { display: flex; gap: 10px; font-size: .8rem; color: var(--muted); align-items: flex-start; margin: 4px 0 0; }
-  .consent input { margin-top: 3px; }
-  .estimate { background: var(--brand-soft); border-radius: 14px; padding: 18px; margin-bottom: 18px; }
-  .estimate .range { font-family: Fraunces, serif; font-size: 2rem; color: var(--brand-ink); line-height: 1.1; }
-  .estimate ul { margin: 10px 0 0; padding-left: 18px; font-size: .88rem; color: var(--muted); }
-  .pill { display: inline-block; font-size: .72rem; font-weight: 600; background: #FFF3E0; color: #8A5A17; border-radius: 999px; padding: 3px 10px; margin-top: 10px; }
-  .slots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-  @media (max-width: 480px) { .slots { grid-template-columns: repeat(2, 1fr); } }
-  .slots .opt span { text-align: center; padding: 10px 6px; }
-  .done { text-align: center; padding: 8px 0; }
-  .done .tick { width: 56px; height: 56px; border-radius: 50%; background: #E3F2EA; color: var(--ok); display: grid; place-items: center; margin: 0 auto 14px; }
-  .timeline { text-align: left; list-style: none; padding: 0; margin: 18px 0 0; border-left: 2px solid var(--line); }
-  .timeline li { position: relative; padding: 0 0 14px 18px; font-size: .9rem; }
-  .timeline li::before { content: ""; position: absolute; left: -6px; top: 7px; width: 10px; height: 10px; border-radius: 50%; background: var(--brand); }
-  .timeline b { display: block; }
-  .err { color: #B3261E; font-size: .82rem; min-height: 1.2em; margin: 6px 0 0; }
+  /* Quote panel */
+  .quote { background: var(--ink); color: var(--on-ink); padding: 36px 36px 32px; scroll-margin-top: 90px; display: flex; flex-direction: column; }
+  @media (max-width: 600px) { .quote { padding: 28px 20px 24px; margin-inline: -16px; } }
+  .q-top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+  .q-top h2 { font-size: 1.75rem; }
+  .q-count { font-size: .8rem; color: var(--on-ink-mid); font-variant-numeric: tabular-nums; }
+  .q-bar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; margin: 18px 0 26px; }
+  .q-bar i { height: 3px; background: var(--on-ink-rule); transition: background .2s; }
+  .q-bar i.on { background: var(--on-ink); }
+  .step { display: none; flex: 1; flex-direction: column; }
+  .step.on { display: flex; }
+  .q-ask { font-weight: 600; font-size: 1.02rem; margin: 0 0 10px; }
+  .q-ask:not(:first-child) { margin-top: 24px; }
+  .rows { border-top: 1px solid var(--on-ink-rule); }
+  .row { position: relative; display: block; border-bottom: 1px solid var(--on-ink-rule); }
+  .row input { position: absolute; opacity: 0; pointer-events: none; }
+  .row > span { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 12px; padding: 14px 4px 14px 0; cursor: pointer; transition: padding .15s, color .15s; }
+  .row > span b { font-weight: 600; }
+  .row > span small { display: block; color: var(--on-ink-mid); font-size: .85rem; margin-top: 1px; }
+  .row > span::after { content: ""; width: 18px; height: 18px; border: 1.5px solid var(--on-ink-mid); border-radius: 50%; transition: all .15s; }
+  .row input[type=checkbox] + span::after { border-radius: 2px; }
+  .row:hover > span { padding-left: 6px; }
+  .row input:checked + span { padding-left: 14px; box-shadow: inset 3px 0 0 var(--cobalt); }
+  .row input:checked + span::after { background: var(--cobalt); border-color: var(--cobalt); box-shadow: inset 0 0 0 3px var(--ink); }
+  .row input:focus-visible + span { outline: 2px solid #8FA3F0; outline-offset: -2px; }
+  .chips { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid var(--on-ink-rule); }
+  .chips .row { border: 0; border-right: 1px solid var(--on-ink-rule); }
+  .chips .row:last-child { border-right: 0; }
+  .chips .row > span { grid-template-columns: 1fr; text-align: center; padding: 12px 6px; font-size: .92rem; }
+  .chips .row > span::after { display: none; }
+  .chips .row:hover > span { padding-left: 6px; }
+  .chips .row input:checked + span { background: var(--cobalt); color: #fff; box-shadow: none; padding-left: 6px; }
+  .q-nav { display: flex; gap: 10px; margin-top: auto; padding-top: 26px; }
+  .q-nav .btn { border-color: var(--on-ink); background: var(--on-ink); color: var(--ink); flex: 1; }
+  .q-nav .btn:hover:not(:disabled) { background: var(--cobalt); border-color: var(--cobalt); color: #fff; }
+  .q-nav .back { flex: 0 0 auto; background: transparent; color: var(--on-ink); border-color: var(--on-ink-rule); }
+  .q-nav .back:hover { background: transparent !important; border-color: var(--on-ink) !important; color: var(--on-ink) !important; }
+  .est { border-top: 1px solid var(--on-ink-rule); border-bottom: 1px solid var(--on-ink-rule); padding: 18px 0 16px; margin-bottom: 22px; }
+  .est .range { font-size: clamp(2rem, 4.2vw, 2.6rem); font-weight: 700; font-stretch: 110%; letter-spacing: -.02em; font-variant-numeric: tabular-nums; line-height: 1.05; margin: 4px 0 8px; }
+  .est .for { color: var(--on-ink-mid); font-size: .88rem; margin: 0; }
+  .est .note { display: block; margin-top: 10px; font-size: .75rem; color: #D7B46A; }
+  .slots { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid var(--on-ink-rule); }
+  .slots .row { border: 0; border-right: 1px solid var(--on-ink-rule); border-bottom: 1px solid var(--on-ink-rule); }
+  .slots .row:nth-child(3n) { border-right: 0; }
+  .slots .row:nth-last-child(-n+3) { border-bottom: 0; }
+  .slots .row > span { grid-template-columns: 1fr; text-align: center; padding: 11px 4px; font-size: .88rem; }
+  .slots .row > span::after { display: none; }
+  .slots .row:hover > span { padding-left: 4px; }
+  .slots .row input:checked + span { background: var(--cobalt); color: #fff; box-shadow: none; padding-left: 4px; }
+  .slots .row input:checked + span small { color: #DCE2FA; }
+  .field { display: grid; gap: 6px; margin-bottom: 14px; }
+  .field label { font-size: .82rem; color: var(--on-ink-mid); }
+  .field input { font: inherit; color: var(--on-ink); background: transparent; border: 0; border-bottom: 1.5px solid var(--on-ink-rule); padding: 8px 0 10px; border-radius: 0; }
+  .field input:focus { outline: none; border-bottom-color: var(--on-ink); }
+  .pair { display: grid; grid-template-columns: 1.6fr 1fr; gap: 20px; }
+  .consent { display: flex; gap: 10px; font-size: .78rem; color: var(--on-ink-mid); line-height: 1.45; margin-top: 6px; }
+  .consent input { accent-color: var(--cobalt); margin-top: 2px; }
+  .err { color: #F08A7E; font-size: .85rem; min-height: 1.3em; margin: 10px 0 0; }
+  .done h3 { font-size: 2rem; margin-bottom: 12px; }
+  .done .sum { color: var(--on-ink-mid); }
+  .done ol { list-style: none; margin: 18px 0 0; padding: 0; border-top: 1px solid var(--on-ink-rule); }
+  .done li { display: grid; grid-template-columns: 110px 1fr; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--on-ink-rule); font-size: .92rem; }
+  .done li b { font-weight: 600; }
+  .done .note { margin-top: 16px; font-size: .75rem; color: #D7B46A; }
 
-  /* Sections */
-  section.band { padding: 80px 0; }
-  section.alt { background: var(--surface); border-block: 1px solid var(--line); }
-  .head { max-width: 640px; margin-bottom: 40px; }
-  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-  @media (max-width: 900px) { .cards { grid-template-columns: 1fr 1fr; } }
-  @media (max-width: 600px) { .cards { grid-template-columns: 1fr; } section.band { padding: 56px 0; } }
-  .card { background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; display: flex; flex-direction: column; }
-  section.alt .card { background: var(--bg); }
-  .card p { color: var(--muted); font-size: .95rem; flex: 1; }
-  .card a { font-weight: 600; font-size: .9rem; text-decoration: none; }
-  .art { height: 120px; border-radius: 10px; margin-bottom: 18px; background: linear-gradient(135deg, var(--brand-soft), #F1ECE3); display: grid; place-items: center; color: var(--brand); }
-  .how { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; counter-reset: s; }
-  @media (max-width: 800px) { .how { grid-template-columns: 1fr; gap: 24px; } }
-  .how div { counter-increment: s; border-top: 2px solid var(--brand); padding-top: 18px; }
-  .how div::before { content: "0" counter(s); font-family: Fraunces, serif; font-size: 1rem; color: var(--accent); display: block; margin-bottom: 8px; }
-  .how p { color: var(--muted); }
-  .brands { display: flex; flex-wrap: wrap; gap: 12px; }
-  .brands span { padding: 10px 18px; border: 1px solid var(--line); border-radius: 999px; font-weight: 500; background: var(--surface); }
-  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
-  @media (max-width: 800px) { .split { grid-template-columns: 1fr; gap: 28px; } }
-  .areas { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-  .areas div { background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; }
-  .areas div b { display: block; }
-  .areas div span { font-size: .85rem; color: var(--muted); }
-  details { border-bottom: 1px solid var(--line); padding: 18px 0; }
-  details summary { cursor: pointer; font-weight: 600; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
-  details summary::-webkit-details-marker { display: none; }
-  details summary::after { content: "+"; color: var(--brand); font-size: 1.3rem; line-height: 1; }
-  details[open] summary::after { content: "–"; }
-  details p { margin: 12px 0 0; color: var(--muted); }
-  .cta { background: var(--brand); color: #fff; border-radius: 24px; padding: 48px; display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; }
-  .cta h2 { margin: 0 0 6px; }
-  .cta p { margin: 0; opacity: .85; }
-  .cta .btn-primary { background: #fff; color: var(--brand-ink); }
-  .cta .btn-ghost { color: #fff; border-color: rgba(255,255,255,.4); }
-  @media (max-width: 600px) { .cta { padding: 32px 24px; } }
-  footer { padding: 40px 0 110px; font-size: .85rem; color: var(--muted); }
-  footer .wrap { display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+  /* Facts */
+  .facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; padding: 56px 0 0; }
+  .facts div b { display: block; font-size: 2.6rem; font-weight: 700; font-stretch: 115%; letter-spacing: -.03em; line-height: 1; margin-bottom: 10px; }
+  .facts div span { font-size: .92rem; color: var(--mid); display: block; max-width: 22ch; }
+  @media (max-width: 900px) { .facts { grid-template-columns: 1fr 1fr; gap: 28px 20px; padding-top: 40px; } .facts div b { font-size: 2.1rem; } }
 
-  /* Mobile action bar */
-  .mbar { position: fixed; inset: auto 0 0 0; z-index: 30; display: none; gap: 10px; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); background: rgba(255,255,255,.96); border-top: 1px solid var(--line); backdrop-filter: blur(10px); }
-  .mbar .btn { flex: 1; }
-  @media (max-width: 900px) { .mbar { display: flex; } }
+  section.block { padding: 120px 0 0; }
+  @media (max-width: 700px) { section.block { padding-top: 80px; } }
+  .sec-head { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: end; margin-bottom: 48px; }
+  .sec-head h2 { font-size: clamp(2.1rem, 4.6vw, 3.8rem); max-width: 13ch; }
+  .sec-head p { color: var(--mid); max-width: 42ch; justify-self: end; margin: 0; }
+  @media (max-width: 800px) { .sec-head { grid-template-columns: 1fr; gap: 16px; margin-bottom: 32px; } .sec-head p { justify-self: start; } }
+
+  /* Services index */
+  .svc { display: grid; grid-template-columns: 5fr 7fr; gap: 56px; align-items: start; }
+  .svc-photo { position: sticky; top: 100px; aspect-ratio: 4 / 5; background: var(--paper-2); overflow: hidden; }
+  .svc-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .35s; }
+  .svc-photo img.on { opacity: 1; }
+  .svc-list { border-top: 1px solid var(--ink); }
+  .svc-list a { display: grid; grid-template-columns: 44px 1fr auto; gap: 8px 16px; align-items: baseline; padding: 26px 0; border-bottom: 1px solid var(--rule); text-decoration: none; transition: padding .2s; }
+  .svc-list a:hover, .svc-list a:focus-visible { padding-left: 10px; outline: none; }
+  .svc-list .n { font-size: .82rem; color: var(--mid); font-variant-numeric: tabular-nums; }
+  .svc-list h3 { font-size: clamp(1.4rem, 2.6vw, 2rem); letter-spacing: -.02em; }
+  .svc-list .go { font-size: .88rem; font-weight: 600; color: var(--cobalt); white-space: nowrap; }
+  .svc-list p { grid-column: 2 / 4; color: var(--mid); margin: 0; max-width: 52ch; }
+  @media (max-width: 900px) { .svc { grid-template-columns: 1fr; gap: 28px; } .svc-photo { position: relative; top: 0; aspect-ratio: 16 / 10; } }
+  @media (max-width: 520px) { .svc-list a { grid-template-columns: 32px 1fr; } .svc-list .go { grid-column: 2; } .svc-list p { grid-column: 2; } }
+
+  /* Safety feature */
+  .feature { display: grid; grid-template-columns: 1fr 1fr; background: var(--paper-2); }
+  .feature img { width: 100%; height: 100%; object-fit: cover; min-height: 480px; }
+  .feature .txt { padding: 64px 56px; }
+  .feature h2 { font-size: clamp(2rem, 4vw, 3.2rem); margin-bottom: 20px; max-width: 12ch; }
+  .feature p { color: var(--mid); max-width: 44ch; }
+  .spec { list-style: none; padding: 0; margin: 28px 0 32px; border-top: 1px solid var(--ink); }
+  .spec li { display: flex; justify-content: space-between; gap: 16px; padding: 13px 0; border-bottom: 1px solid var(--rule); }
+  .spec li span { color: var(--mid); text-align: right; }
+  @media (max-width: 900px) { .feature { grid-template-columns: 1fr; } .feature img { min-height: 0; aspect-ratio: 3 / 2; } .feature .txt { padding: 36px 24px 40px; } }
+
+  /* Process */
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+  .steps div { border-top: 1px solid var(--ink); padding-top: 18px; }
+  .steps .when { font-size: .82rem; font-weight: 600; color: var(--cobalt); margin-bottom: 26px; display: block; }
+  .steps h3 { font-size: 1.55rem; margin-bottom: 12px; }
+  .steps p { color: var(--mid); max-width: 34ch; }
+  @media (max-width: 800px) { .steps { grid-template-columns: 1fr; gap: 28px; } .steps .when { margin-bottom: 12px; } }
+
+  /* Materials + install photo */
+  .mat { display: grid; grid-template-columns: 7fr 5fr; gap: 56px; align-items: center; }
+  .mat-list { font-size: clamp(1.8rem, 4.2vw, 3.4rem); font-weight: 700; font-stretch: 112%; letter-spacing: -.03em; line-height: 1.12; margin: 0 0 28px; }
+  .mat-list span { color: var(--rule); font-weight: 400; }
+  .mat > *, .svc > *, .faq > *, .hero-grid > * { min-width: 0; }
+  .mat p { color: var(--mid); max-width: 48ch; }
+  .mat p.mat-list { color: var(--ink); max-width: none; }
+  .mat figure { margin: 0; position: relative; aspect-ratio: 4 / 5; overflow: hidden; background: var(--paper-2); }
+  .mat figure img { width: 100%; height: 100%; object-fit: cover; }
+  @media (max-width: 900px) { .mat { grid-template-columns: 1fr; gap: 32px; } .mat figure { aspect-ratio: 16 / 11; } }
+
+  /* Area */
+  .area { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--ink); }
+  .area div { padding: 22px 20px 26px 0; border-right: 1px solid var(--rule); }
+  .area div + div { padding-left: 20px; }
+  .area div:last-child { border-right: 0; }
+  .area b { display: block; font-size: 1.3rem; font-stretch: 110%; letter-spacing: -.01em; margin-bottom: 6px; }
+  .area span { color: var(--mid); font-size: .92rem; }
+  .area-foot { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; align-items: center; margin-top: 28px; color: var(--mid); }
+  @media (max-width: 800px) { .area { grid-template-columns: 1fr 1fr; } .area div { border-bottom: 1px solid var(--rule); } .area div:nth-child(2n) { border-right: 0; } .area div:nth-child(2n+1) { padding-left: 0; } }
+
+  /* FAQ */
+  .faq { display: grid; grid-template-columns: 5fr 7fr; gap: 56px; }
+  .faq h2 { font-size: clamp(2.1rem, 4.6vw, 3.8rem); }
+  .faq-list { border-top: 1px solid var(--ink); }
+  details { border-bottom: 1px solid var(--rule); }
+  summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; gap: 24px; padding: 22px 0; font-weight: 600; font-size: 1.1rem; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; font-weight: 400; font-size: 1.5rem; line-height: 1; color: var(--cobalt); transition: transform .2s; }
+  details[open] summary::after { transform: rotate(45deg); }
+  details p { color: var(--mid); margin: -6px 0 22px; max-width: 58ch; }
+  @media (max-width: 800px) { .faq { grid-template-columns: 1fr; gap: 24px; } }
+
+  /* Closing band */
+  .close { background: var(--ink); color: var(--on-ink); margin-top: 120px; padding: 96px 0 88px; }
+  .close h2 { font-size: clamp(2.6rem, 7vw, 6rem); max-width: 12ch; margin-bottom: 40px; }
+  .close .acts { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
+  .close .btn.line { color: var(--on-ink); border-color: var(--on-ink-rule); }
+  .close .btn.line:hover { border-color: var(--on-ink); background: transparent; }
+  @media (max-width: 700px) { .close { margin-top: 80px; padding: 64px 0; } }
+  footer { background: var(--ink); color: var(--on-ink-mid); font-size: .85rem; padding: 0 0 40px; }
+  footer .wrap { border-top: 1px solid var(--on-ink-rule); padding-top: 28px; display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  footer b { color: var(--on-ink); }
+  footer .r { text-align: right; }
+  footer a { color: var(--on-ink); }
+  @media (max-width: 700px) { footer .wrap { grid-template-columns: 1fr; } footer .r { text-align: left; } footer { padding-bottom: 100px; } }
+
+  /* Phone action bar */
+  .mbar { position: fixed; inset: auto 0 0; z-index: 30; display: none; grid-template-columns: 1fr 1.4fr; background: var(--ink); padding-bottom: env(safe-area-inset-bottom); transform: translateY(100%); transition: transform .25s; }
+  .mbar.show { transform: none; }
+  .mbar a { display: flex; align-items: center; justify-content: center; min-height: 58px; font-weight: 600; text-decoration: none; color: var(--on-ink); }
+  .mbar a + a { background: var(--cobalt); color: #fff; }
+  @media (max-width: 700px) { .mbar { display: grid; } }
 </style>
 </head>
 <body>
 
-<div class="demo-bar"><strong>Concept demo.</strong> An unsolicited redesign for JR Bath, not affiliated with or endorsed by them. The form is a demo: nothing you enter is sent anywhere.</div>
+<div class="demo-bar"><b>Concept demo</b>, not the official JR Bath site and not affiliated with them. The form sends nothing.</div>
 
 <header class="top">
   <div class="wrap">
-    <a class="logo" href="#"><b>JR Bath</b><span>North Canton, OH · Since 1976</span></a>
-    <nav class="links" aria-label="Sections">
+    <a class="brand" href="#top" aria-label="JR Bath, home">
+      <span class="mark">JR&nbsp;BATH</span>
+      <span class="sub">Est. 1976<br>North Canton, Ohio</span>
+    </a>
+    <nav aria-label="Sections">
       <a href="#services">Services</a>
-      <a href="#how">How it works</a>
-      <a href="#areas">Service area</a>
-      <a href="#faq">FAQ</a>
+      <a href="#safety">Walk-in showers</a>
+      <a href="#process">How it works</a>
+      <a href="#area">Where we work</a>
+      <a href="#faq">Questions</a>
     </nav>
-    <div class="top-actions">
-      <a class="phone" href="tel:+18006642284">800.664.2284</a>
-      <a class="btn btn-primary" href="#quote">Get my quote</a>
+    <div class="call">
+      <a class="tel" href="tel:+18006642284"><b>800.664.2284</b><span>Design center, North Canton</span></a>
+      <a class="btn" href="#quote">Get a price</a>
     </div>
   </div>
 </header>
 
-<main>
+<main id="top">
   <section class="hero">
     <div class="wrap">
-      <div>
-        <div class="eyebrow">Bath remodeling in Ohio, Pennsylvania &amp; West Virginia</div>
-        <h1>A beautiful, safe bathroom, without the months of mess.</h1>
-        <p class="lead">Tub-to-shower conversions, walk-in safety showers and full bath remodels from a North Canton company that's been doing this since 1976.</p>
-        <ul class="checks">
-          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Your price range in about 60 seconds, online</li>
-          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Book your free in-home design consultation on the spot</li>
-          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>One-day options for many shower and tub projects</li>
-        </ul>
-        <div class="hero-meta">
-          <div><b>1976</b><span>Founded in North Canton</span></div>
-          <div><b>4.7 ★</b><span>Google rating shown on jrbath.com</span></div>
-          <div><b>4 regions</b><span>Canton · Cleveland · Columbus · Pittsburgh</span></div>
+      <div class="hero-intro">
+        <h1>Bathrooms, done properly <em>since 1976.</em></h1>
+        <div class="side">
+          <p>Tub-to-shower conversions, walk-in showers and full remodels across Ohio, Western Pennsylvania and West Virginia.</p>
+          <a href="#quote">See your price range in a minute ↓</a>
         </div>
       </div>
 
-      <!-- Instant quote + booking -->
-      <form class="quote" id="quote" novalidate aria-labelledby="quote-title">
-        <div class="quote-head">
-          <h2 id="quote-title">Instant quote</h2>
-          <span class="steps" id="stepLabel">Step 1 of 4</span>
-        </div>
-        <div class="progress" aria-hidden="true"><i id="bar"></i></div>
-
-        <div class="step on" data-step="1">
-          <p class="q-label">What are you looking to do?</p>
-          <div class="opts">
-            <label class="opt"><input type="radio" name="project" value="conversion" required><span>Tub to shower<small>Swap the tub for a walk-in shower</small></span></label>
-            <label class="opt"><input type="radio" name="project" value="replacement"><span>New tub or shower<small>Replace what you have</small></span></label>
-            <label class="opt"><input type="radio" name="project" value="safety"><span>Walk-in / ADA shower<small>Low threshold, seat, grab bars</small></span></label>
-            <label class="opt"><input type="radio" name="project" value="remodel"><span>Full bathroom remodel<small>Shower, vanity, flooring and more</small></span></label>
-          </div>
-          <div class="nav-row"><button type="button" class="btn btn-primary" data-next disabled>Continue</button></div>
+      <div class="hero-grid">
+        <div class="hero-photo">
+          <img src="img/hero-shower.jpg" width="1600" height="1067" alt="Walk-in shower with a frameless glass panel and marble-look walls" fetchpriority="high">
+          <span class="credit">Stock photo · Smart Renovations / Unsplash</span>
         </div>
 
-        <div class="step" data-step="2">
-          <p class="q-label">Anything you'd like included?</p>
-          <div class="opts">
-            <label class="opt"><input type="checkbox" name="extras" value="seat"><span>Built-in seat</span></label>
-            <label class="opt"><input type="checkbox" name="extras" value="bars"><span>Grab bars</span></label>
-            <label class="opt"><input type="checkbox" name="extras" value="glass"><span>Glass door</span></label>
-            <label class="opt"><input type="checkbox" name="extras" value="shelves"><span>Shelves / niche</span></label>
+        <form class="quote" id="quote" novalidate aria-labelledby="q-title">
+          <div class="q-top">
+            <h2 id="q-title">Price my bathroom</h2>
+            <span class="q-count" id="q-count">1 / 4</span>
           </div>
-          <p class="q-label">When would you like it done?</p>
-          <div class="opts three">
-            <label class="opt"><input type="radio" name="timing" value="asap" required><span>ASAP</span></label>
-            <label class="opt"><input type="radio" name="timing" value="soon"><span>1–3 months</span></label>
-            <label class="opt"><input type="radio" name="timing" value="later"><span>Just exploring</span></label>
-          </div>
-          <div class="nav-row"><button type="button" class="btn btn-ghost" data-back>Back</button><button type="button" class="btn btn-primary" data-next disabled>See my range</button></div>
-        </div>
+          <div class="q-bar" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
 
-        <div class="step" data-step="3">
-          <div class="estimate" aria-live="polite">
-            <div class="muted" style="font-size:.85rem">Typical range for your project</div>
-            <div class="range" id="range">—</div>
-            <ul id="rangeNotes"></ul>
-            <span class="pill">Sample pricing for this demo. JR Bath would set the real ranges.</span>
+          <div class="step on" data-step="1">
+            <p class="q-ask">What's the project?</p>
+            <div class="rows">
+              <label class="row"><input type="radio" name="project" value="conversion" required><span><span><b>Tub to shower</b><small>Replace the tub with a walk-in shower</small></span></span></label>
+              <label class="row"><input type="radio" name="project" value="replacement"><span><span><b>New tub or shower</b><small>Swap out what's there now</small></span></span></label>
+              <label class="row"><input type="radio" name="project" value="safety"><span><span><b>Walk-in safety shower</b><small>Low step, seat and grab bars</small></span></span></label>
+              <label class="row"><input type="radio" name="project" value="remodel"><span><span><b>Full bathroom remodel</b><small>Shower, vanity, floor and fixtures</small></span></span></label>
+            </div>
+            <div class="q-nav"><button type="button" class="btn" data-next disabled>Continue <span class="arr">→</span></button></div>
           </div>
-          <p class="q-label">Pick a time for your free in-home consultation</p>
-          <div class="slots" id="slots"></div>
-          <div class="nav-row"><button type="button" class="btn btn-ghost" data-back>Back</button><button type="button" class="btn btn-primary" data-next disabled>Continue</button></div>
-        </div>
 
-        <div class="step" data-step="4">
-          <p class="q-label">Where should we send your quote and confirmation?</p>
-          <div class="grid2">
-            <div class="field"><label for="name">Name</label><input id="name" name="name" autocomplete="name" required></div>
-            <div class="field"><label for="zip">ZIP code</label><input id="zip" name="zip" inputmode="numeric" autocomplete="postal-code" maxlength="5" required></div>
+          <div class="step" data-step="2">
+            <p class="q-ask">Anything you'd like included?</p>
+            <div class="rows">
+              <label class="row"><input type="checkbox" name="extras" value="seat"><span><b>Built-in seat</b></span></label>
+              <label class="row"><input type="checkbox" name="extras" value="bars"><span><b>Grab bars</b></span></label>
+              <label class="row"><input type="checkbox" name="extras" value="glass"><span><b>Glass door or panel</b></span></label>
+              <label class="row"><input type="checkbox" name="extras" value="shelves"><span><b>Shelves or a niche</b></span></label>
+            </div>
+            <p class="q-ask">When are you hoping to start?</p>
+            <div class="chips">
+              <label class="row"><input type="radio" name="timing" value="asap" required><span>As soon as possible</span></label>
+              <label class="row"><input type="radio" name="timing" value="soon"><span>In 1–3 months</span></label>
+              <label class="row"><input type="radio" name="timing" value="later"><span>Just looking</span></label>
+            </div>
+            <div class="q-nav"><button type="button" class="btn back" data-back aria-label="Back">←</button><button type="button" class="btn" data-next disabled>See my range <span class="arr">→</span></button></div>
           </div>
-          <div class="field"><label for="phone">Mobile phone</label><input id="phone" name="phone" type="tel" autocomplete="tel" required></div>
-          <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required></div>
-          <label class="consent"><input type="checkbox" name="sms" checked> Text me my confirmation and reminders. Message rates may apply; reply STOP to opt out.</label>
-          <p class="err" id="err" role="alert"></p>
-          <div class="nav-row"><button type="button" class="btn btn-ghost" data-back>Back</button><button type="submit" class="btn btn-primary">Book my consultation</button></div>
-        </div>
 
-        <div class="step done" data-step="5">
-          <div class="tick"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></div>
-          <h2 style="font-size:1.4rem" id="doneTitle">You're booked.</h2>
-          <p class="muted" id="doneText"></p>
-          <ul class="timeline">
-            <li><b>Now</b>Text and email confirmation with your range and appointment</li>
-            <li><b>Within 5 minutes</b>A JR Bath designer calls to confirm details</li>
-            <li><b>Day before</b>Reminder text with your designer's name</li>
-            <li><b>At your home</b>Measurements, samples and an exact written price</li>
+          <div class="step" data-step="3">
+            <div class="est" aria-live="polite">
+              <span class="label" style="color:var(--on-ink-mid)">Typical range for</span>
+              <p class="for" id="est-for"></p>
+              <div class="range" id="range">—</div>
+              <span class="note">Sample numbers for this demo. JR Bath would set the real ranges.</span>
+            </div>
+            <p class="q-ask" style="margin-top:0">Book the free in-home design visit</p>
+            <div class="slots" id="slots"></div>
+            <div class="q-nav"><button type="button" class="btn back" data-back aria-label="Back">←</button><button type="button" class="btn" data-next disabled>Continue <span class="arr">→</span></button></div>
+          </div>
+
+          <div class="step" data-step="4">
+            <p class="q-ask">Where should we send it?</p>
+            <div class="pair">
+              <div class="field"><label for="name">Name</label><input id="name" name="name" autocomplete="name" required></div>
+              <div class="field"><label for="zip">ZIP</label><input id="zip" name="zip" inputmode="numeric" autocomplete="postal-code" maxlength="5" required></div>
+            </div>
+            <div class="field"><label for="phone">Mobile</label><input id="phone" name="phone" type="tel" autocomplete="tel" required></div>
+            <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required></div>
+            <label class="consent"><input type="checkbox" name="sms" checked> Text me the confirmation and a reminder. Reply STOP to opt out.</label>
+            <p class="err" id="err" role="alert"></p>
+            <div class="q-nav"><button type="button" class="btn back" data-back aria-label="Back">←</button><button type="submit" class="btn">Book my visit <span class="arr">→</span></button></div>
+          </div>
+
+          <div class="step done" data-step="5">
+            <h3 id="done-title">You're booked.</h3>
+            <p class="sum" id="done-sum"></p>
+            <ol>
+              <li><b>Right now</b><span>Text and email with your range and visit time</span></li>
+              <li><b>In 5 minutes</b><span>A designer calls to confirm the details</span></li>
+              <li><b>Day before</b><span>Reminder with your designer's name</span></li>
+              <li><b>At the visit</b><span>Measurements and an exact price</span></li>
+            </ol>
+            <p class="note">Demo only. Nothing was sent.</p>
+          </div>
+        </form>
+      </div>
+
+      <div class="facts">
+        <div class="rule-top"><b>1976</b><span>Founded in North Canton and still family-owned</span></div>
+        <div class="rule-top"><b>4.7</b><span>Google rating, as shown on jrbath.com</span></div>
+        <div class="rule-top"><b>1 day</b><span>Install time for many tub and shower projects</span></div>
+        <div class="rule-top"><b>3 states</b><span>Ohio, Western Pennsylvania, West Virginia</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="services">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>What we install</h2>
+        <p>Pick the one that sounds like your bathroom. Each link starts your price with that project filled in.</p>
+      </div>
+      <div class="svc">
+        <div class="svc-photo" aria-hidden="true">
+          <img class="on" data-for="conversion" src="img/conversion.jpg" width="1200" height="800" alt="" loading="lazy">
+          <img data-for="replacement" src="img/tub.jpg" width="1200" height="800" alt="" loading="lazy">
+          <img data-for="safety" src="img/safety-shower.jpg" width="1200" height="800" alt="" loading="lazy">
+          <img data-for="remodel" src="img/remodel.jpg" width="1200" height="800" alt="" loading="lazy">
+        </div>
+        <div class="svc-list">
+          <a href="#quote" data-project="conversion"><span class="n">01</span><h3>Tub-to-shower conversions</h3><span class="go">Price it →</span><p>Take out a tub nobody uses and put in a low-step shower that's easier to get in and out of.</p></a>
+          <a href="#quote" data-project="replacement"><span class="n">02</span><h3>Bath &amp; shower replacements</h3><span class="go">Price it →</span><p>New tubs, showers and bathtub liners fitted over what's there, often in a single day.</p></a>
+          <a href="#quote" data-project="safety"><span class="n">03</span><h3>Walk-in &amp; ADA showers</h3><span class="go">Price it →</span><p>Low thresholds, built-in seats and grab bars for staying in your own home longer.</p></a>
+          <a href="#quote" data-project="remodel"><span class="n">04</span><h3>Full bathroom remodels</h3><span class="go">Price it →</span><p>Shower, vanity, flooring and fixtures, planned together and handled by one company.</p></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="safety">
+    <div class="wrap">
+      <div class="feature">
+        <img src="img/safety-shower.jpg" width="1200" height="800" alt="White subway-tile walk-in shower with a bench seat and handheld shower head" loading="lazy">
+        <div class="txt">
+          <h2>A shower you can step into.</h2>
+          <p>For parents who want to stay in the house, or anyone tired of climbing over a tub wall. It should look like a good bathroom, not a hospital one.</p>
+          <ul class="spec">
+            <li>Entry <span>Low threshold, no tub wall</span></li>
+            <li>Seating <span>Built-in or fold-down seat</span></li>
+            <li>Support <span>Grab bars where you need them</span></li>
+            <li>Walls <span>Microban® protected surfaces</span></li>
           </ul>
-          <p class="pill">Demo only. Nothing was sent.</p>
+          <a class="btn" href="#quote" data-project="safety">Price a walk-in shower <span class="arr">→</span></a>
         </div>
-      </form>
+      </div>
     </div>
   </section>
 
-  <section class="band alt" id="services">
+  <section class="block" id="process">
     <div class="wrap">
-      <div class="head">
-        <div class="eyebrow">What we do</div>
-        <h2>Bathrooms, start to finish</h2>
-        <p class="muted">The same services JR Bath offers today, laid out so a homeowner can find theirs in seconds.</p>
+      <div class="sec-head">
+        <h2>How it works</h2>
+        <p>You see a price range before anyone comes out, and the visit turns it into an exact number.</p>
       </div>
-      <div class="cards">
-        <article class="card">
-          <div class="art"><svg width="56" height="56" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2"><rect x="14" y="8" width="36" height="48" rx="3"/><path d="M22 18h8M40 14v8M36 26c0 4 8 4 8 0"/><circle cx="40" cy="34" r="1"/><circle cx="36" cy="38" r="1"/><circle cx="44" cy="38" r="1"/></svg></div>
-          <h3>Tub-to-shower conversions</h3>
-          <p>Replace a tub you never use with a low-step walk-in shower that's easier to get in and out of.</p>
-          <a href="#quote">Price my conversion →</a>
-        </article>
-        <article class="card">
-          <div class="art"><svg width="56" height="56" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 32h48v8a10 10 0 0 1-10 10H18A10 10 0 0 1 8 40z"/><path d="M14 32V16a6 6 0 0 1 12 0"/><path d="M18 50l-2 6M46 50l2 6"/></svg></div>
-          <h3>Bath &amp; shower replacements</h3>
-          <p>New tubs, showers and bathtub liners installed over what's there, often in a single day.</p>
-          <a href="#quote">Price a replacement →</a>
-        </article>
-        <article class="card">
-          <div class="art"><svg width="56" height="56" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2"><rect x="12" y="8" width="40" height="48" rx="3"/><path d="M20 20v24M20 32h10"/><rect x="34" y="34" width="12" height="6" rx="1"/></svg></div>
-          <h3>Walk-in &amp; ADA safety showers</h3>
-          <p>Low thresholds, built-in seating and grab bars for aging in place, without an institutional look.</p>
-          <a href="#quote">Price a safety shower →</a>
-        </article>
-        <article class="card">
-          <div class="art"><svg width="56" height="56" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2"><rect x="8" y="30" width="22" height="20" rx="2"/><path d="M8 38h22M19 30v-6M14 24h10"/><rect x="38" y="10" width="18" height="40" rx="2"/><path d="M44 16h6"/></svg></div>
-          <h3>Full bathroom remodels</h3>
-          <p>Shower, vanity, flooring and fixtures planned together and handled by one team.</p>
-          <a href="#quote">Price a remodel →</a>
-        </article>
-        <article class="card">
-          <div class="art"><svg width="56" height="56" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2"><path d="M32 8 12 16v14c0 12 8.5 21 20 26 11.5-5 20-14 20-26V16z"/><path d="m24 32 6 6 12-12"/></svg></div>
-          <h3>Mold-resistant surfaces</h3>
-          <p>Wall systems with Microban® protection, designed to inhibit the growth of mold and mildew.</p>
-          <a href="#quote">Ask about materials →</a>
-        </article>
-        <article class="card">
-          <div class="art"><svg width="56" height="56" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2"><circle cx="32" cy="32" r="22"/><path d="M32 18v14l9 6"/></svg></div>
-          <h3>One-day bath options</h3>
-          <p>Many tub and shower projects can be finished in a day, so you're not without a bathroom for weeks.</p>
-          <a href="#quote">See if mine qualifies →</a>
-        </article>
+      <div class="steps">
+        <div><span class="when">Today</span><h3>Your range, online</h3><p>Four questions, about a minute, and a typical price for a project like yours.</p></div>
+        <div><span class="when">This week</span><h3>Free design visit</h3><p>A designer measures your bathroom, shows you materials and gives you an exact price.</p></div>
+        <div><span class="when">Install day</span><h3>New bathroom</h3><p>Many tub and shower projects are finished in a day. Bigger remodels get a timeline up front.</p></div>
       </div>
     </div>
   </section>
 
-  <section class="band" id="how">
-    <div class="wrap">
-      <div class="head">
-        <div class="eyebrow">How it works</div>
-        <h2>From quote to new bathroom in three steps</h2>
-      </div>
-      <div class="how">
-        <div><h3>Get your range online</h3><p>Answer four quick questions and see a typical price range before anyone visits.</p></div>
-        <div><h3>Free in-home design visit</h3><p>A designer measures, brings samples and gives you an exact written price, with no pressure to decide that day.</p></div>
-        <div><h3>Installation</h3><p>JR Bath's own crew installs your new bath or shower, often in a single day for many projects.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="band alt">
-    <div class="wrap">
-      <div class="head">
-        <div class="eyebrow">Materials</div>
-        <h2>Products we install</h2>
-        <p class="muted">Brands and wall systems listed on jrbath.com.</p>
-      </div>
-      <div class="brands">
-        <span>Tyvarian Marble</span><span>Puro Stone</span><span>BCI Acrylic</span><span>Jacuzzi®</span><span>American Standard</span><span>Microban® protection</span>
-      </div>
-    </div>
-  </section>
-
-  <section class="band" id="areas">
-    <div class="wrap split">
+  <section class="block">
+    <div class="wrap mat">
       <div>
-        <div class="eyebrow">Service area</div>
-        <h2>Local to Northeast Ohio, serving the region</h2>
-        <p class="muted">Design center at 6739 Wise Ave NW, North Canton. Crews cover Ohio, Western Pennsylvania and West Virginia.</p>
-        <a class="btn btn-primary" href="#quote">Check my ZIP and get a quote</a>
+        <span class="label">Materials we install</span>
+        <p class="mat-list" style="margin-top:14px">Tyvarian Marble <span>/</span> Puro Stone <span>/</span> BCI Acrylic <span>/</span> Jacuzzi® <span>/</span> American Standard</p>
+        <p>Wall systems with Microban® protection, designed to inhibit the growth of mold and mildew. Ask at your design visit which suits your bathroom and budget.</p>
       </div>
-      <div class="areas">
-        <div><b>North Canton</b><span>Canton · Akron · Stark County</span></div>
+      <figure>
+        <img src="img/detail.jpg" width="1400" height="933" alt="Dark large-format tile shower with a recessed niche and rain shower head" loading="lazy">
+        <span class="credit">Stock photo · immo RENOVATION / Unsplash</span>
+      </figure>
+    </div>
+  </section>
+
+  <section class="block" id="area">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Where we work</h2>
+        <p>Design center at 6739 Wise Ave NW, North Canton. Crews cover four regions.</p>
+      </div>
+      <div class="area">
+        <div><b>North Canton</b><span>Canton, Akron and Stark County</span></div>
         <div><b>Cleveland</b><span>Greater Cleveland</span></div>
         <div><b>Columbus</b><span>Central Ohio</span></div>
         <div><b>Pittsburgh</b><span>Western Pennsylvania</span></div>
       </div>
-    </div>
-  </section>
-
-  <section class="band alt" id="faq">
-    <div class="wrap split" style="align-items:start">
-      <div>
-        <div class="eyebrow">Questions</div>
-        <h2>Before you book</h2>
-        <p class="muted">The questions homeowners usually ask first.</p>
-      </div>
-      <div>
-        <details><summary>Is the in-home consultation really free?</summary><p>Yes. A designer measures your space, shows samples and gives you a written price. There's no charge for the visit.</p></details>
-        <details><summary>How accurate is the online range?</summary><p>It's based on typical projects like yours. Your exact price comes after the in-home measurement, since every bathroom is different.</p></details>
-        <details><summary>Can it really be done in one day?</summary><p>Many tub and shower replacements and conversions can. Full remodels take longer; your designer will tell you the timeline up front.</p></details>
-        <details><summary>Do you offer safety features for older family members?</summary><p>Yes: low-threshold walk-in showers, built-in seats and grab bars, designed to look like a normal, modern bathroom.</p></details>
+      <div class="area-foot">
+        <span>Not sure you're covered? Your ZIP goes in at the last step.</span>
+        <a class="btn line" href="#quote">Check my ZIP <span class="arr">→</span></a>
       </div>
     </div>
   </section>
 
-  <section class="band">
+  <section class="block" id="faq">
+    <div class="wrap faq">
+      <h2>Questions</h2>
+      <div class="faq-list">
+        <details><summary>Is the design visit really free?</summary><p>Yes. A designer measures, shows you materials and gives you an exact price. There's no charge for the visit.</p></details>
+        <details><summary>How close is the online range?</summary><p>It's based on typical projects like yours. The exact price comes after the measurement, because every bathroom is different.</p></details>
+        <details><summary>Can it really be done in a day?</summary><p>Many tub and shower replacements and conversions can. Full remodels take longer, and you'll get the timeline before you sign anything.</p></details>
+        <details><summary>Do you work outside Ohio?</summary><p>Yes: Western Pennsylvania around Pittsburgh, and West Virginia. Enter your ZIP in the price form and we'll confirm.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="close">
     <div class="wrap">
-      <div class="cta">
-        <div><h2>See your price in a minute.</h2><p>Or call the design center at 800.664.2284.</p></div>
-        <div style="display:flex;gap:12px;flex-wrap:wrap">
-          <a class="btn btn-primary" href="#quote">Get my quote</a>
-          <a class="btn btn-ghost" href="tel:+18006642284">Call now</a>
-        </div>
+      <h2>Know your price before anyone visits.</h2>
+      <div class="acts">
+        <a class="btn cobalt" href="#quote">Get my range <span class="arr">→</span></a>
+        <a class="btn line" href="tel:+18006642284">Call 800.664.2284</a>
       </div>
     </div>
   </section>
@@ -408,93 +488,109 @@
 
 <footer>
   <div class="wrap">
-    <div><b style="color:var(--ink)">JR Bath</b> · 6739 Wise Ave NW, North Canton, OH 44720 · 800.664.2284</div>
-    <div>Concept redesign for demonstration only. Not the official JR Bath website: <a href="https://www.jrbath.com" rel="nofollow">jrbath.com</a></div>
+    <div><b>JR Bath</b><br>6739 Wise Ave NW, North Canton, OH 44720<br>800.664.2284</div>
+    <div class="r">Concept redesign for demonstration only. The official site is <a href="https://www.jrbath.com" rel="nofollow">jrbath.com</a>.<br>Photos are stock images (Unsplash, Pexels), not JR Bath projects.</div>
   </div>
 </footer>
 
-<div class="mbar">
-  <a class="btn btn-ghost" href="tel:+18006642284">Call</a>
-  <a class="btn btn-primary" href="#quote">Instant quote</a>
-</div>
+<nav class="mbar" id="mbar" aria-label="Quick actions">
+  <a href="tel:+18006642284">Call</a>
+  <a href="#quote">Get my price</a>
+</nav>
 
 <script>
   // Demo pricing only: placeholders the owner would replace with real ranges.
   const PRICING = {
     conversion:  { lo: 9000,  hi: 14000, label: "Tub-to-shower conversion" },
     replacement: { lo: 7000,  hi: 12000, label: "Tub or shower replacement" },
-    safety:      { lo: 10000, hi: 16000, label: "Walk-in / ADA safety shower" },
+    safety:      { lo: 10000, hi: 16000, label: "Walk-in safety shower" },
     remodel:     { lo: 18000, hi: 32000, label: "Full bathroom remodel" },
   };
-  const EXTRAS = { seat: [400, 800, "Built-in seat"], bars: [200, 500, "Grab bars"], glass: [900, 1800, "Glass door"], shelves: [250, 600, "Shelves / niche"] };
+  const EXTRAS = { seat: [400, 800, "seat"], bars: [200, 500, "grab bars"], glass: [900, 1800, "glass"], shelves: [250, 600, "niche"] };
 
   const form = document.getElementById("quote");
   const F = form.elements;
   const steps = [...form.querySelectorAll(".step")];
-  const bar = document.getElementById("bar");
-  const stepLabel = document.getElementById("stepLabel");
+  const bars = [...form.querySelectorAll(".q-bar i")];
+  const count = document.getElementById("q-count");
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
   let current = 1;
 
-  function show(n) {
+  function show(n, scroll = true) {
     current = n;
     steps.forEach(s => s.classList.toggle("on", +s.dataset.step === n));
-    bar.style.width = Math.min(n, 4) * 25 + "%";
-    stepLabel.textContent = n <= 4 ? `Step ${n} of 4` : "Done";
+    bars.forEach((b, i) => b.classList.toggle("on", i < n));
+    count.textContent = n <= 4 ? `${n} / 4` : "Done";
     if (n === 3) renderEstimate();
-    // Keep the card in view on phones when the step changes.
-    if (window.innerWidth < 900) form.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    if (scroll && innerWidth < 900) form.scrollIntoView({ block: "start", behavior: reduced ? "auto" : "smooth" });
+    validate();
   }
 
-  // Enable "Continue" only once the step's required choices are made.
+  // "Continue" unlocks once the step's required choices are made.
   function validate() {
-    const step = steps[current - 1];
-    const btn = step.querySelector("[data-next]");
+    const btn = steps[current - 1].querySelector("[data-next]");
     if (!btn) return;
-    const names = [...new Set([...step.querySelectorAll("input[required]")].map(i => i.name))];
-    let ok = names.every(n => form.querySelector(`input[name="${n}"]:checked`));
-    if (current === 3) ok = !!form.querySelector('input[name="slot"]:checked');
-    btn.disabled = !ok;
+    const need = { 1: ["project"], 2: ["timing"], 3: ["slot"] }[current] || [];
+    btn.disabled = !need.every(n => form.querySelector(`input[name="${n}"]:checked`));
   }
   form.addEventListener("change", validate);
   form.addEventListener("click", e => {
-    if (e.target.closest("[data-next]")) { show(current + 1); validate(); }
-    if (e.target.closest("[data-back]")) { show(current - 1); validate(); }
+    if (e.target.closest("[data-next]")) show(current + 1);
+    if (e.target.closest("[data-back]")) show(current - 1);
   });
 
   const fmt = n => "$" + (Math.round(n / 100) * 100).toLocaleString("en-US");
   function renderEstimate() {
     const p = PRICING[F.project.value];
     let lo = p.lo, hi = p.hi;
-    const notes = [p.label];
-    form.querySelectorAll('input[name="extras"]:checked').forEach(x => { const [a, b, l] = EXTRAS[x.value]; lo += a; hi += b; notes.push(l); });
-    document.getElementById("range").textContent = `${fmt(lo)} – ${fmt(hi)}`;
-    document.getElementById("rangeNotes").innerHTML = notes.map(n => `<li>${n}</li>`).join("");
+    const extras = [];
+    form.querySelectorAll('input[name="extras"]:checked').forEach(x => { const [a, b, l] = EXTRAS[x.value]; lo += a; hi += b; extras.push(l); });
+    document.getElementById("est-for").textContent = p.label + (extras.length ? " with " + extras.join(", ") : "");
+    document.getElementById("range").textContent = `${fmt(lo)}–${fmt(hi)}`;
     renderSlots();
   }
 
-  // Next six bookable days (Mon–Sat), two windows each.
+  // The next three bookable days (Mon–Sat), two windows each.
   function renderSlots() {
     const box = document.getElementById("slots");
     if (box.childElementCount) return;
-    const out = []; const d = new Date(); d.setDate(d.getDate() + 1);
-    while (out.length < 6) { if (d.getDay() !== 0) out.push(new Date(d)); d.setDate(d.getDate() + 1); }
-    const day = dt => dt.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" });
-    box.innerHTML = out.slice(0, 3).flatMap(dt => ["Morning", "Afternoon"].map(w =>
-      `<label class="opt"><input type="radio" name="slot" value="${day(dt)} · ${w}"><span>${day(dt)}<small>${w}</small></span></label>`)).join("");
+    const days = []; const d = new Date(); d.setDate(d.getDate() + 1);
+    while (days.length < 3) { if (d.getDay() !== 0) days.push(new Date(d)); d.setDate(d.getDate() + 1); }
+    const label = dt => dt.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" });
+    box.innerHTML = ["Morning", "Afternoon"].flatMap(w => days.map(dt =>
+      `<label class="row"><input type="radio" name="slot" value="${label(dt)}, ${w.toLowerCase()}"><span><span>${label(dt)}<small>${w}</small></span></span></label>`)).join("");
   }
+
+  // Service links start the quote with that project picked.
+  document.querySelectorAll("[data-project]").forEach(a => a.addEventListener("click", () => {
+    const input = form.querySelector(`input[name="project"][value="${a.dataset.project}"]`);
+    if (input && current <= 2) { input.checked = true; show(1, false); }
+  }));
+
+  // Swap the services photo to match the row being looked at.
+  const photos = document.querySelectorAll(".svc-photo img");
+  document.querySelectorAll(".svc-list a").forEach(a => {
+    const on = () => photos.forEach(img => img.classList.toggle("on", img.dataset.for === a.dataset.project));
+    a.addEventListener("mouseenter", on); a.addEventListener("focus", on);
+  });
+
+  // Phone bar appears once the quote form has scrolled away, so it never covers it.
+  const mbar = document.getElementById("mbar");
+  new IntersectionObserver(([e]) => mbar.classList.toggle("show", !e.isIntersecting && e.boundingClientRect.top < 0 || false))
+    .observe(document.querySelector(".hero-grid"));
 
   form.addEventListener("submit", e => {
     e.preventDefault();
     const err = document.getElementById("err");
     const name = F.name.value.trim(), zip = F.zip.value.trim(), phone = F.phone.value.replace(/\D/g, ""), email = F.email.value.trim();
     if (!name) return err.textContent = "Please add your name.";
-    if (!/^\d{5}$/.test(zip)) return err.textContent = "Please enter a 5-digit ZIP code.";
-    if (phone.length < 10) return err.textContent = "Please enter a 10-digit phone number.";
-    if (!/^\S+@\S+\.\S+$/.test(email)) return err.textContent = "Please enter a valid email.";
+    if (!/^\d{5}$/.test(zip)) return err.textContent = "Please enter a 5-digit ZIP.";
+    if (phone.length < 10) return err.textContent = "Please enter a 10-digit mobile number.";
+    if (!/^\S+@\S+\.\S+$/.test(email)) return err.textContent = "Please check your email address.";
     err.textContent = "";
     // In production this POSTs to the automation webhook (see README). The demo stops here.
-    document.getElementById("doneTitle").textContent = `You're booked, ${name.split(" ")[0]}.`;
-    document.getElementById("doneText").textContent = `Free consultation: ${F.slot.value}. Your range: ${document.getElementById("range").textContent}.`;
+    document.getElementById("done-title").textContent = `You're booked, ${name.split(" ")[0]}.`;
+    document.getElementById("done-sum").textContent = `Design visit ${F.slot.value}. Your range: ${document.getElementById("range").textContent}.`;
     show(5);
   });
 </script>
